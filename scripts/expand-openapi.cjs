@@ -5,7 +5,7 @@ const p = path.join(__dirname, "../api-reference/openapi.json");
 const o = JSON.parse(fs.readFileSync(p, "utf8"));
 
 o.info.description =
-  "Paths below match `https://api.dancity.app` + global prefix `api`. Merchant: `Authorization: Bearer dcy_live_...` and `channel: API`. App: JWT. See Guides for flows.";
+  "Paths below match `https://api.billsjet.com` + global prefix `api`. Merchant: `Authorization: Bearer dcy_live_...` and `channel: API`. App: JWT. See Guides for flows.";
 
 o.tags = [
   { "name": "VAS", "description": "Merchant API (`/api/external/v1`): catalog GETs (wallet, services, products, plans) and purchase routes; `channel: API` on POST buys; app education & betting where listed" },
@@ -29,7 +29,7 @@ o.components.schemas = {
   TranxType: { type: "string", enum: ["DEBIT", "CREDIT"] },
   PartnerWebhookPayload: {
     type: "object",
-    description: "POST body Dancity sends to your configured HTTPS webhook URL (set in the Dancity app / API key settings).",
+    description: "POST body Billsjet sends to your configured HTTPS webhook URL (set in the Billsjet app / API key settings).",
     properties: {
       event: { type: "string", example: "transaction.success" },
       timestamp: { type: "string", format: "date-time" },
@@ -39,9 +39,9 @@ o.components.schemas = {
 };
 
 const jwt = [{ JwtAuth: [] }];
-const ext = [{ DancityApiKey: [], ChannelHeader: [] }];
+const ext = [{ BillsjetApiKey: [], ChannelHeader: [] }];
 /** Read-only merchant catalog; only API key (no `channel` header). */
-const extKey = [{ DancityApiKey: [] }];
+const extKey = [{ BillsjetApiKey: [] }];
 
 const ok = {
   description: "OK",
@@ -504,7 +504,7 @@ o.webhooks = {
   partnerTransaction: {
     post: {
       tags: ["Models"],
-      summary: "Inbound webhook (Dancity → your HTTPS URL)",
+      summary: "Inbound webhook (Billsjet → your HTTPS URL)",
       description: "Server-to-server POST. Verify signature as in Guides → Webhook.",
       requestBody: {
         content: {

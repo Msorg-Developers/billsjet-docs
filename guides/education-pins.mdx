@@ -38,8 +38,8 @@ Use this to check pricing and availability before committing to a purchase.
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/education-pin/validate-product" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/education-pin/validate-product" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "product": "WAEC Result Checker",
@@ -49,11 +49,11 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/education-pin/validate
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/education-pin/validate-product",
+  "https://api.billsjet.com/api/external/v1/education-pin/validate-product",
   {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+      Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ product: "WAEC Result Checker", quantity: 5 }),
@@ -67,9 +67,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/education-pin/validate-product",
+    "https://api.billsjet.com/api/external/v1/education-pin/validate-product",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
     },
     json={"product": "WAEC Result Checker", "quantity": 5},
@@ -92,14 +92,14 @@ POST /api/external/v1/education-pin/purchase
 |-------|------|----------|-------------|
 | `product` | string | ✓ | Product name (same as validation) |
 | `quantity` | number | ✓ | Number of PINs |
-| `pin` | string | ✓ | Your Dancity transaction PIN |
+| `pin` | string | ✓ | Your Billsjet transaction PIN |
 | `customerRef` | string | | Your internal reference ID |
 | `promocode` | string | | Discount promo code |
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/education-pin/purchase" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/education-pin/purchase" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -H "channel: API" \
   -d '{
@@ -111,11 +111,11 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/education-pin/purchase
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/education-pin/purchase",
+  "https://api.billsjet.com/api/external/v1/education-pin/purchase",
   {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+      Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
       "Content-Type": "application/json",
       channel: "API",
     },
@@ -134,9 +134,9 @@ const data = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/education-pin/purchase",
+    "https://api.billsjet.com/api/external/v1/education-pin/purchase",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
         "channel": "API",
     },

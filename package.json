@@ -1,5 +1,5 @@
 {
-  "name": "dancity-docs",
+  "name": "billsjet-docs",
   "private": true,
   "description": "Mintlify docs — `npm run dev` uses node@22 + mint@latest; `dev:docker` avoids host Node entirely.",
   "scripts": {

@@ -39,18 +39,18 @@ The key is shown **only once** after generation. Regenerating invalidates the pr
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/cable/validate?smartcardNumber=demo&cableplan=demo&cablename=demo" \
+curl -sS "https://api.billsjet.com/api/external/v1/cable/validate?smartcardNumber=demo&cableplan=demo&cablename=demo" \
   -H "Authorization: Bearer dcy_live_xxxx..." \
   -H "channel: API"
 ```
 
 ```javascript Node.js / fetch
 await fetch(
-  "https://api.dancity.app/api/external/v1/data/buy",
+  "https://api.billsjet.com/api/external/v1/data/buy",
   {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+      Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
       "Content-Type": "application/json",
       channel: "API",
     },
@@ -68,9 +68,9 @@ await fetch(
 import os, requests
 
 requests.post(
-    "https://api.dancity.app/api/external/v1/airtime/buy",
+    "https://api.billsjet.com/api/external/v1/airtime/buy",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
         "channel": "API",
     },
@@ -107,7 +107,7 @@ channel: API
 
 ## JWT (app API)
 
-First-party routes such as `GET /api/wallet/{id}` expect a normal **JWT** issued by Dancity auth flows:
+First-party routes such as `GET /api/wallet/{id}` expect a normal **JWT** issued by Billsjet auth flows:
 
 ```http
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
@@ -116,8 +116,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
 No `channel` header is required for these calls.
 
 ```bash
-curl -sS "https://api.dancity.app/api/wallet/${DANCITY_WALLET_ID}" \
-  -H "Authorization: Bearer ${DANCITY_JWT}"
+curl -sS "https://api.billsjet.com/api/wallet/${BILLSJET_WALLET_ID}" \
+  -H "Authorization: Bearer ${BILLSJET_JWT}"
 ```
 
 Use the wallet `id` from your signed-in user or app state—only that user’s wallet is returned.
@@ -126,7 +126,7 @@ Use the wallet `id` from your signed-in user or app state—only that user’s w
 
 ## IP allowlist (merchant keys)
 
-Restrict your API key to specific IPs or CIDR ranges from your [API key page](https://dancity.app/profile/api-key). Adding or changing entries requires OTP verification.
+Restrict your API key to specific IPs or CIDR ranges from your [API key page](https://billsjet.com/profile/api-key). Adding or changing entries requires OTP verification.
 
 <Info>
   **An empty IP allowlist blocks all traffic.** Add at least one IP or CIDR before calling the VAS (merchant) API.
@@ -163,7 +163,7 @@ Common causes:
 
 ## Key rotation
 
-1. Open the [API Key page](https://dancity.app/profile/api-key)
+1. Open the [API Key page](https://billsjet.com/profile/api-key)
 2. Choose **Regenerate API Key**
 3. Complete the email OTP
 4. Copy the new key once and update all servers

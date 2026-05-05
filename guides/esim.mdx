@@ -5,7 +5,7 @@ description: "Browse regions and packages, purchase an eSIM, and manage active e
 
 ## Overview
 
-Dancity eSIMs give your users data connectivity in 150+ countries without swapping a physical SIM. The eSIM flow is:
+Billsjet eSIMs give your users data connectivity in 150+ countries without swapping a physical SIM. The eSIM flow is:
 
 1. Browse **regions** to find the destination country or region
 2. Browse **packages** for that region to see data, validity, and price
@@ -35,14 +35,14 @@ GET /api/external/v1/esim/regions
 <CodeGroup>
 ```bash cURL
 # Single-country eSIMs
-curl -sS "https://api.dancity.app/api/external/v1/esim/regions?type=1" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/esim/regions?type=1" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/esim/regions?type=1",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/esim/regions?type=1",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data = [{ regionCode: "NG", name: "Nigeria" }, ...]
@@ -52,9 +52,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/esim/regions",
+    "https://api.billsjet.com/api/external/v1/esim/regions",
     params={"type": 1},
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 ```
 </CodeGroup>
@@ -75,14 +75,14 @@ GET /api/external/v1/esim/packages
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/esim/packages?regionCode=NG&type=BASE" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/esim/packages?regionCode=NG&type=BASE" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/esim/packages?regionCode=NG&type=BASE",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/esim/packages?regionCode=NG&type=BASE",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data = [{ packageCode: "...", data: "1GB", validity: "30 days", price: 5.00 }]
@@ -92,9 +92,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/esim/packages",
+    "https://api.billsjet.com/api/external/v1/esim/packages",
     params={"regionCode": "NG", "type": "BASE"},
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 ```
 </CodeGroup>
@@ -113,7 +113,7 @@ POST /api/external/v1/esim/purchase
 |-------|------|----------|-------------|
 | `packageCode` | string | ✓ | Package code from `/esim/packages` |
 | `wallettype` | string | ✓ | Wallet to debit (e.g., `"main"`) |
-| `pin` | string | ✓ | Your Dancity transaction PIN |
+| `pin` | string | ✓ | Your Billsjet transaction PIN |
 | `customerRef` | string | | Your internal reference ID |
 | `promocode` | string | | Discount promo code |
 | `saveAsBeneficiary` | boolean | | Save as beneficiary |
@@ -121,8 +121,8 @@ POST /api/external/v1/esim/purchase
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/esim/purchase" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/esim/purchase" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "packageCode": "NG-1GB-30D",
@@ -132,10 +132,10 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/esim/purchase" \
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/esim/purchase", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/esim/purchase", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -152,9 +152,9 @@ const data = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/esim/purchase",
+    "https://api.billsjet.com/api/external/v1/esim/purchase",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
     },
     json={"packageCode": "NG-1GB-30D", "wallettype": "main", "pin": "1234"},
@@ -200,14 +200,14 @@ Returns the QR code data, ICCID, and activation status for a purchased eSIM. Use
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/esim/details/TXN_ID" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/esim/details/TXN_ID" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/esim/details/${transactionId}`,
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  `https://api.billsjet.com/api/external/v1/esim/details/${transactionId}`,
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data.qrCode → render as QR image for the user to scan

@@ -63,7 +63,7 @@ if (prefix22) {
     .execFileSync(nodeExe, ["-v"], { encoding: "utf8" })
     .trim();
   console.info(
-    `[dancity-docs] npx ${mintPkg} dev — Node ${v} (${nodeExe}); shell was ${process.version}.\n`,
+    `[billsjet-docs] npx ${mintPkg} dev — Node ${v} (${nodeExe}); shell was ${process.version}.\n`,
   );
   run(nodeExe, npxCli, ["--yes", mintPkg, "dev"]);
 } else if (major >= 25) {
@@ -72,7 +72,7 @@ if (prefix22) {
   console.error("Or: npm run dev:docker\n");
   process.exit(1);
 } else {
-  console.info(`[dancity-docs] npx ${mintPkg} dev — Node ${process.version}\n`);
+  console.info(`[billsjet-docs] npx ${mintPkg} dev — Node ${process.version}\n`);
   const child = spawn("npx", ["--yes", mintPkg, "dev"], {
     cwd: docsRoot,
     env: process.env,

@@ -45,8 +45,8 @@ GET /api/external/v1/transactions
 <CodeGroup>
 ```bash cURL
 # Last 20 successful airtime transactions
-curl -sS "https://api.dancity.app/api/external/v1/transactions?service=Airtime&status=SUCCESS&limit=20" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/transactions?service=Airtime&status=SUCCESS&limit=20" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
@@ -58,8 +58,8 @@ const params = new URLSearchParams({
 });
 
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/transactions?${params}`,
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  `https://api.billsjet.com/api/external/v1/transactions?${params}`,
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data.transactions → array of transaction objects
@@ -70,9 +70,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/transactions",
+    "https://api.billsjet.com/api/external/v1/transactions",
     params={"service": "Airtime", "status": "SUCCESS", "limit": 20, "page": 1},
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 print(res.json()["data"])
 ```
@@ -82,8 +82,8 @@ print(res.json()["data"])
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/transactions?start_date=2025-04-01T00:00:00.000Z&end_date=2025-04-30T23:59:59.000Z" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/transactions?start_date=2025-04-01T00:00:00.000Z&end_date=2025-04-30T23:59:59.000Z" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
@@ -94,8 +94,8 @@ const params = new URLSearchParams({
 });
 
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/transactions?${params}`,
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  `https://api.billsjet.com/api/external/v1/transactions?${params}`,
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 ```
 </CodeGroup>
@@ -116,14 +116,14 @@ Use this endpoint to get the latest status of a specific transaction. You can pa
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/transactions/TXN-2025-XXXXX" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/transactions/TXN-2025-XXXXX" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/transactions/${transactionId}`,
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  `https://api.billsjet.com/api/external/v1/transactions/${transactionId}`,
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 console.log(data.status); // "SUCCESS" | "FAILED" | "PENDING" | "PROCESSING" | "CANCELLED"
@@ -133,8 +133,8 @@ console.log(data.status); // "SUCCESS" | "FAILED" | "PENDING" | "PROCESSING" | "
 import requests, os
 
 res = requests.get(
-    f"https://api.dancity.app/api/external/v1/transactions/{transaction_id}",
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    f"https://api.billsjet.com/api/external/v1/transactions/{transaction_id}",
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 status = res.json()["data"]["status"]
 ```
@@ -175,8 +175,8 @@ async function fetchAllTransactions(startDate, endDate) {
       page: String(page),
     });
     const res = await fetch(
-      `https://api.dancity.app/api/external/v1/transactions?${params}`,
-      { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+      `https://api.billsjet.com/api/external/v1/transactions?${params}`,
+      { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
     );
     const { data } = await res.json();
 

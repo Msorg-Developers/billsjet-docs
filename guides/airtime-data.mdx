@@ -5,7 +5,7 @@ description: "Top up a phone number with airtime or a mobile data bundle"
 
 ## Overview
 
-The airtime and data endpoints let you recharge any Nigerian phone number directly from your Dancity wallet. Both follow the same pattern:
+The airtime and data endpoints let you recharge any Nigerian phone number directly from your Billsjet wallet. Both follow the same pattern:
 
 1. Fetch the product/plan from the [catalog](/guides/catalog)
 2. Call the buy endpoint with the product name or plan ID
@@ -34,7 +34,7 @@ POST /api/external/v1/airtime/buy
 | `product` | string | ✓ | Product name from catalog (e.g., `"MTN Airtime"`) |
 | `phone` | string | ✓ | 11-digit Nigerian phone number |
 | `amount` | number | ✓ | Amount in NGN (₦50 – ₦1,000) |
-| `pin` | string | ✓ | Your Dancity transaction PIN |
+| `pin` | string | ✓ | Your Billsjet transaction PIN |
 | `customerRef` | string | | Your internal reference ID |
 | `saveAsBeneficiary` | boolean | | Save phone as beneficiary |
 | `beneficiaryName` | string | | Label for saved beneficiary |
@@ -42,8 +42,8 @@ POST /api/external/v1/airtime/buy
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/airtime/buy" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/airtime/buy" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -H "channel: API" \
   -d '{
@@ -55,10 +55,10 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/airtime/buy" \
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/airtime/buy", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/airtime/buy", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
     channel: "API",
   },
@@ -76,9 +76,9 @@ const data = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/airtime/buy",
+    "https://api.billsjet.com/api/external/v1/airtime/buy",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
         "channel": "API",
     },
@@ -125,15 +125,15 @@ POST /api/external/v1/data/buy
 | `plan` | string | ✓ | Plan `_id` from `GET /plans/data` |
 | `phone` | string | ✓ | 11-digit Nigerian phone number |
 | `wallettype` | string | ✓ | Wallet to debit (e.g., `"main"`) |
-| `pin` | string | ✓ | Your Dancity transaction PIN |
+| `pin` | string | ✓ | Your Billsjet transaction PIN |
 | `customerRef` | string | | Your internal reference ID |
 | `saveAsBeneficiary` | boolean | | Save phone as beneficiary |
 | `promocode` | string | | Discount promo code |
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/data/buy" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/data/buy" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -H "channel: API" \
   -d '{
@@ -145,10 +145,10 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/data/buy" \
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/data/buy", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/data/buy", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
     channel: "API",
   },
@@ -166,9 +166,9 @@ const data = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/data/buy",
+    "https://api.billsjet.com/api/external/v1/data/buy",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
         "channel": "API",
     },

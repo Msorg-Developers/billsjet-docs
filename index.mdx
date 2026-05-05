@@ -1,22 +1,22 @@
 ---
-title: "Dancity Developer Docs"
-description: "Build VAS and payment integrations with the Dancity merchant API"
+title: "Billsjet Developer Docs"
+description: "Build VAS and payment integrations with the Billsjet merchant API"
 ---
 
 <img
   className="block dark:hidden rounded-xl"
-  src="/images/dancity-hero-light.png"
-  alt="Dancity API"
+  src="/images/billsjet-hero-light.png"
+  alt="Billsjet API"
 />
 <img
   className="hidden dark:block rounded-xl"
-  src="/images/dancity-hero-dark.png"
-  alt="Dancity API"
+  src="/images/billsjet-hero-dark.png"
+  alt="Billsjet API"
 />
 
 ## Welcome
 
-The Dancity merchant API (`/api/external/v1`) lets you buy airtime, data, cable TV subscriptions, electricity tokens, internet bundles, education PINs, and eSIMs — and fund betting accounts — all from your Dancity wallet balance. Every request is authenticated with your **merchant API key** and the `channel: API` header.
+The Billsjet merchant API (`/api/external/v1`) lets you buy airtime, data, cable TV subscriptions, electricity tokens, internet bundles, education PINs, and eSIMs — and fund betting accounts — all from your Billsjet wallet balance. Every request is authenticated with your **merchant API key** and the `channel: API` header.
 
 <CardGroup cols={2}>
   <Card title="Quickstart" icon="rocket" href="/guides/quickstart">
@@ -36,11 +36,11 @@ The Dancity merchant API (`/api/external/v1`) lets you buy airtime, data, cable 
 ## Before you start
 
 <Steps>
-  <Step title="Dancity account (Tier 3)">
-    Sign up at [dancity.app](https://dancity.app). API access requires **Tier 3** status and an approved API client.
+  <Step title="Billsjet account (Tier 3)">
+    Sign up at [billsjet.com](https://billsjet.com). API access requires **Tier 3** status and an approved API client.
   </Step>
   <Step title="Generate your API key">
-    After approval, generate a merchant key from your [API Key page](https://dancity.app/profile/api-key). **Copy it once** — it is not shown again.
+    After approval, generate a merchant key from your [API Key page](https://billsjet.com/profile/api-key). **Copy it once** — it is not shown again.
   </Step>
   <Step title="Allowlist your server IPs">
     Add the IP addresses of your backend servers to the allowlist. Requests from non-allowlisted IPs return `401`.
@@ -53,12 +53,12 @@ The Dancity merchant API (`/api/external/v1`) lets you buy airtime, data, cable 
 ## Base URL
 
 ```
-https://api.dancity.app
+https://api.billsjet.com
 ```
 
 All endpoints are prefixed with `/api/external/v1/`.
 
 ## Help
 
-- [support@dancity.app](mailto:support@dancity.app)
+- [support@billsjet.com](mailto:support@billsjet.com)
 - [Errors](/guides/errors) · [Webhooks](/guides/webhook) · [Rate limits](/guides/rate-limits)

@@ -61,7 +61,7 @@ openapi: "${openapiLine}"
 
 const whMdx = `---
 title: "Partner inbound webhook"
-description: "JSON POST from Dancity to your configured HTTPS URL"
+description: "JSON POST from Billsjet to your configured HTTPS URL"
 ---
 
 See [Webhooks — verify & payload](/guides/webhook) for setup and security.

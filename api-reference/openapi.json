@@ -1,13 +1,13 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Dancity API",
-    "description": "Paths below match `https://api.dancity.app` + global prefix `api`. Merchant: `Authorization: Bearer dcy_live_...` and `channel: API`. App: JWT. See Guides for flows.",
+    "title": "Billsjet API",
+    "description": "Paths below match `https://api.billsjet.com` + global prefix `api`. Merchant: `Authorization: Bearer dcy_live_...` and `channel: API`. App: JWT. See Guides for flows.",
     "version": "1.0.0"
   },
   "servers": [
     {
-      "url": "https://api.dancity.app"
+      "url": "https://api.billsjet.com"
     }
   ],
   "tags": [
@@ -50,11 +50,11 @@
   ],
   "components": {
     "securitySchemes": {
-      "DancityApiKey": {
+      "BillsjetApiKey": {
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "dcy_live_...",
-        "description": "Merchant API key from the Dancity dashboard."
+        "description": "Merchant API key from the Billsjet dashboard."
       },
       "ChannelHeader": {
         "type": "apiKey",
@@ -66,7 +66,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "Bearer token from Dancity user authentication."
+        "description": "Bearer token from Billsjet user authentication."
       }
     },
     "schemas": {
@@ -117,7 +117,7 @@
       },
       "PartnerWebhookPayload": {
         "type": "object",
-        "description": "POST body Dancity sends to your configured HTTPS webhook URL (set in the Dancity app / API key settings).",
+        "description": "POST body Billsjet sends to your configured HTTPS webhook URL (set in the Billsjet app / API key settings).",
         "properties": {
           "event": {
             "type": "string",
@@ -144,7 +144,7 @@
         "summary": "Purchase airtime",
         "security": [
           {
-            "DancityApiKey": [],
+            "BillsjetApiKey": [],
             "ChannelHeader": []
           }
         ],
@@ -226,7 +226,7 @@
         "summary": "Purchase data bundle",
         "security": [
           {
-            "DancityApiKey": [],
+            "BillsjetApiKey": [],
             "ChannelHeader": []
           }
         ],
@@ -304,7 +304,7 @@
         "description": "Single validation endpoint for external merchants. Set `type` to `\"cable\"` or `\"electricity\"`.",
         "security": [
           {
-            "DancityApiKey": [],
+            "BillsjetApiKey": [],
             "ChannelHeader": []
           }
         ],
@@ -389,7 +389,7 @@
         "summary": "Purchase cable subscription",
         "security": [
           {
-            "DancityApiKey": [],
+            "BillsjetApiKey": [],
             "ChannelHeader": []
           }
         ],
@@ -467,7 +467,7 @@
         "summary": "Purchase electricity (vend / postpaid)",
         "security": [
           {
-            "DancityApiKey": [],
+            "BillsjetApiKey": [],
             "ChannelHeader": []
           }
         ],
@@ -561,7 +561,7 @@
         "summary": "Purchase internet bundle",
         "security": [
           {
-            "DancityApiKey": [],
+            "BillsjetApiKey": [],
             "ChannelHeader": []
           }
         ],
@@ -639,7 +639,7 @@
         "description": "Fetch the authenticated user’s transactions. Use `page`, `limit`, date range, `status`, `service`, `tranxType`, and other query params to filter. For a single row and up-to-date status, use `GET /api/transactions/{transactionId}`.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -745,7 +745,7 @@
         "description": "One endpoint for services: use query parameters to filter, or pass `id` to return a single service. `GET /api/external/v1/services/{id}` is still supported for the same by-id result.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -805,7 +805,7 @@
         "description": "Return one transaction and its current `status` by Mongo `_id` or by `tranxId`. Use to requery after a purchase or for polling. Typical `status` values include `SUCCESS`, `FAILED`, `PROCESSING`, `PENDING`, `CANCELLED`.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -834,7 +834,7 @@
         "summary": "Fund betting account",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -904,7 +904,7 @@
         "summary": "Purchase education pin",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -966,7 +966,7 @@
         "summary": "Validate education product / pricing",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "requestBody": {
@@ -1005,7 +1005,7 @@
         "summary": "eSIM regions",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1033,7 +1033,7 @@
         "summary": "eSIM packages for region",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1080,7 +1080,7 @@
         "summary": "Top-up packages for ICCID",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1108,7 +1108,7 @@
         "summary": "Purchase eSIM",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1177,7 +1177,7 @@
         "summary": "List user eSIMs",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1211,7 +1211,7 @@
         "summary": "eSIM details for transaction",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1239,7 +1239,7 @@
         "summary": "List virtual cards",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "responses": {
@@ -1255,7 +1255,7 @@
         "summary": "Create virtual card",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "requestBody": {
@@ -1283,7 +1283,7 @@
         "summary": "Card USD/FX rates",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "responses": {
@@ -1301,7 +1301,7 @@
         "summary": "Card transactions",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1343,7 +1343,7 @@
         "summary": "Fund or withdraw from card",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "requestBody": {
@@ -1371,7 +1371,7 @@
         "summary": "Get card by ID",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1397,7 +1397,7 @@
         "summary": "Update card",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1436,7 +1436,7 @@
         "description": "Returns all wallets and balances for the user linked to this API key.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "responses": {
@@ -1465,7 +1465,7 @@
         "description": "Wallet must belong to the API key’s linked user.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1507,7 +1507,7 @@
         "description": "Filter products with `productId`, `name`, or `service` (service name).",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1559,7 +1559,7 @@
         "description": "Filter by `product`, `planId`, `isHotDeal`, `isbucketplan`.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1618,7 +1618,7 @@
         "description": "Filter with `cableplanId` and `product`.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1663,7 +1663,7 @@
         "description": "Filter with `internetid`, `product`, `action`.",
         "security": [
           {
-            "DancityApiKey": []
+            "BillsjetApiKey": []
           }
         ],
         "parameters": [
@@ -1716,7 +1716,7 @@
         "tags": [
           "Models"
         ],
-        "summary": "Inbound webhook (Dancity → your HTTPS URL)",
+        "summary": "Inbound webhook (Billsjet → your HTTPS URL)",
         "description": "Server-to-server POST. Verify signature as in Guides → Webhook.",
         "requestBody": {
           "content": {

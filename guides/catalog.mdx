@@ -5,7 +5,7 @@ description: "Browse services, products, and plans before making a purchase"
 
 ## Overview
 
-The catalog endpoints let you discover what's available on the Dancity platform before initiating any purchase. Always fetch catalog data dynamically — identifiers (plan IDs, product names) can change over time.
+The catalog endpoints let you discover what's available on the Billsjet platform before initiating any purchase. Always fetch catalog data dynamically — identifiers (plan IDs, product names) can change over time.
 
 The catalog has three levels:
 
@@ -43,14 +43,14 @@ Returns all service categories. Use filters to narrow results.
 <CodeGroup>
 ```bash cURL
 # All active services
-curl -sS "https://api.dancity.app/api/external/v1/services?disable=false" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/services?disable=false" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/services?disable=false",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/services?disable=false",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 ```
@@ -59,9 +59,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/services",
+    "https://api.billsjet.com/api/external/v1/services",
     params={"disable": "false"},
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 print(res.json()["data"])
 ```
@@ -86,14 +86,14 @@ Returns products (providers/operators) within a service. Filter by service name 
 <CodeGroup>
 ```bash cURL
 # All airtime products
-curl -sS "https://api.dancity.app/api/external/v1/products?service=Airtime" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/products?service=Airtime" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/products?service=Airtime",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/products?service=Airtime",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data = [{ name: "MTN Airtime", ... }, { name: "Airtel Airtime", ... }]
@@ -103,9 +103,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/products",
+    "https://api.billsjet.com/api/external/v1/products",
     params={"service": "Airtime"},
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 ```
 </CodeGroup>
@@ -127,14 +127,14 @@ GET /api/external/v1/plans/data
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/plans/data?product=MTN%20Data" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/plans/data?product=MTN%20Data" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/plans/data?product=MTN%20Data",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/plans/data?product=MTN%20Data",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data = [{ _id: "...", name: "1GB – 30 days", amount: 350 }, ...]
@@ -144,9 +144,9 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/plans/data",
+    "https://api.billsjet.com/api/external/v1/plans/data",
     params={"product": "MTN Data"},
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 ```
 </CodeGroup>
@@ -163,14 +163,14 @@ Returns available cable TV subscription plans (DSTV, GOtv, Startimes, etc.).
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/plans/cable" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/plans/cable" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/plans/cable",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/plans/cable",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 ```

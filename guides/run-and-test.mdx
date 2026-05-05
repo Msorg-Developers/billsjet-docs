@@ -1,6 +1,6 @@
 ---
 title: "Run & test"
-description: "Local preview, env vars, and curl against the Dancity API"
+description: "Local preview, env vars, and curl against the Billsjet API"
 ---
 
 ## Preview docs
@@ -12,20 +12,20 @@ npm install
 npm run dev
 ```
 
-Use the **API reference** tab: pick a group (e.g. **VAS**), open an operation, and use **Try it** against `https://api.dancity.app` with real credentials, or use curl below.
+Use the **API reference** tab: pick a group (e.g. **VAS**), open an operation, and use **Try it** against `https://api.billsjet.com` with real credentials, or use curl below.
 
 ## Environment variables
 
 <CodeGroup>
 ```bash Merchant
-export DANCITY_API_KEY='dcy_live_…'
-export DANCITY_HOST='https://api.dancity.app'
-export DANCITY_MERCHANT_PREFIX='/api/external/v1'
+export BILLSJET_API_KEY='dcy_live_…'
+export BILLSJET_HOST='https://api.billsjet.com'
+export BILLSJET_MERCHANT_PREFIX='/api/external/v1'
 ```
 
 ```bash App (JWT)
-export DANCITY_JWT='…'
-export DANCITY_HOST='https://api.dancity.app'
+export BILLSJET_JWT='…'
+export BILLSJET_HOST='https://api.billsjet.com'
 ```
 </CodeGroup>
 
@@ -36,21 +36,21 @@ Merchant calls require an IP on your API key allowlist.
 **Merchant — cable validate**
 
 ```bash
-curl -sS "${DANCITY_HOST}${DANCITY_MERCHANT_PREFIX}/cable/validate?smartcardNumber=…&cableplan=…&cablename=…" \
-  -H "Authorization: Bearer ${DANCITY_API_KEY}" \
+curl -sS "${BILLSJET_HOST}${BILLSJET_MERCHANT_PREFIX}/cable/validate?smartcardNumber=…&cableplan=…&cablename=…" \
+  -H "Authorization: Bearer ${BILLSJET_API_KEY}" \
   -H "channel: API"
 ```
 
 **App — wallet**
 
 ```bash
-curl -sS "${DANCITY_HOST}/api/wallet/${DANCITY_WALLET_ID}" \
-  -H "Authorization: Bearer ${DANCITY_JWT}"
+curl -sS "${BILLSJET_HOST}/api/wallet/${BILLSJET_WALLET_ID}" \
+  -H "Authorization: Bearer ${BILLSJET_JWT}"
 ```
 
 **Local API**
 
-If the Nest app runs at `http://127.0.0.1:3000` with prefix `api`, set `DANCITY_HOST` accordingly; paths stay `/api/...`.
+If the Nest app runs at `http://127.0.0.1:3000` with prefix `api`, set `BILLSJET_HOST` accordingly; paths stay `/api/...`.
 
 ## OpenAPI
 

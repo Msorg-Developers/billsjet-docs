@@ -5,7 +5,7 @@ description: "Create and manage USD virtual cards for online payments"
 
 ## Overview
 
-Dancity virtual cards are USD-denominated cards you can use for international online purchases. Each card is linked to your Dancity account and can be funded, frozen, unfrozen, and queried via the API.
+Billsjet virtual cards are USD-denominated cards you can use for international online purchases. Each card is linked to your Billsjet account and can be funded, frozen, unfrozen, and queried via the API.
 
 Key operations:
 
@@ -39,14 +39,14 @@ GET /api/external/v1/cards/exchange-rate
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/cards/exchange-rate" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/cards/exchange-rate" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/cards/exchange-rate",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/cards/exchange-rate",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data.rate → e.g., 1600 (NGN per 1 USD)
@@ -56,8 +56,8 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/cards/exchange-rate",
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    "https://api.billsjet.com/api/external/v1/cards/exchange-rate",
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 print(res.json()["data"])
 ```
@@ -73,17 +73,17 @@ POST /api/external/v1/cards
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/cards" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/cards" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/cards", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/cards", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({}),
@@ -96,9 +96,9 @@ const cardId = data._id; // save for future operations
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/cards",
+    "https://api.billsjet.com/api/external/v1/cards",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
     },
     json={},
@@ -117,13 +117,13 @@ GET /api/external/v1/cards
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/cards" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/cards" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/cards", {
-  headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` },
+const res = await fetch("https://api.billsjet.com/api/external/v1/cards", {
+  headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` },
 });
 const { data } = await res.json();
 ```
@@ -139,14 +139,14 @@ GET /api/external/v1/cards/{cardId}
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/cards/CARD_ID" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/cards/CARD_ID" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/cards/${cardId}`,
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  `https://api.billsjet.com/api/external/v1/cards/${cardId}`,
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 ```
@@ -160,12 +160,12 @@ const { data } = await res.json();
 POST /api/external/v1/cards/wallet
 ```
 
-Use this endpoint to move funds between your Dancity wallet and a virtual card.
+Use this endpoint to move funds between your Billsjet wallet and a virtual card.
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/cards/wallet" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/cards/wallet" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "cardId": "CARD_ID",
@@ -175,10 +175,10 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/cards/wallet" \
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/cards/wallet", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/cards/wallet", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({ cardId, amount: 10, action: "fund" }),
@@ -196,19 +196,19 @@ PUT /api/external/v1/cards/{cardId}
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X PUT "https://api.dancity.app/api/external/v1/cards/CARD_ID" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X PUT "https://api.billsjet.com/api/external/v1/cards/CARD_ID" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{ "status": "frozen" }'
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/cards/${cardId}`,
+  `https://api.billsjet.com/api/external/v1/cards/${cardId}`,
   {
     method: "PUT",
     headers: {
-      Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+      Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({ status: "frozen" }),
@@ -232,14 +232,14 @@ GET /api/external/v1/cards/transactions/{cardId}
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/cards/transactions/CARD_ID?page=1&limit=20" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/cards/transactions/CARD_ID?page=1&limit=20" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  `https://api.dancity.app/api/external/v1/cards/transactions/${cardId}?page=1&limit=20`,
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  `https://api.billsjet.com/api/external/v1/cards/transactions/${cardId}?page=1&limit=20`,
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 ```

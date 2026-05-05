@@ -1,18 +1,18 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Dancity",
+  "name": "Billsjet",
   "colors": {
-    "primary": "#074DEB",
-    "light": "#4A7AFF",
-    "dark": "#00144C"
+    "primary": "#441487",
+    "light": "#FE006F",
+    "dark": "#441487"
   },
-  "favicon": "/favicon.png",
+  "favicon": "/favicon.svg",
   "openapi": "api-reference/openapi.json",
   "logo": {
-    "light": "https://res.cloudinary.com/dglkxgoei/image/upload/v1774273336/Frame_42_ylgngi.png",
-    "dark": "https://res.cloudinary.com/dglkxgoei/image/upload/v1774273336/Frame_42_ylgngi.png",
-    "href": "https://dancity.app"
+    "light": "https://res.cloudinary.com/dglkxgoei/image/upload/v1774527873/BillsJet_Logo10_iblmz7.png",
+    "dark": "https://res.cloudinary.com/dglkxgoei/image/upload/v1774527873/BillsJet_Logo10_iblmz7.png",
+    "href": "https://billsjet.com"
   },
   "api": {
     "playground": {
@@ -28,13 +28,13 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@dancity.app"
+        "href": "mailto:support@billsjet.com"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://dancity.app"
+      "href": "https://billsjet.com"
     }
   },
   "contextual": {
@@ -178,12 +178,12 @@
       "anchors": [
         {
           "anchor": "Dashboard",
-          "href": "https://dancity.app",
+          "href": "https://billsjet.com",
           "icon": "house"
         },
         {
           "anchor": "Support",
-          "href": "mailto:support@dancity.app",
+          "href": "mailto:support@billsjet.com",
           "icon": "envelope"
         }
       ]
@@ -191,8 +191,8 @@
   },
   "footer": {
     "socials": {
-      "twitter": "https://twitter.com/dancityapp",
-      "instagram": "https://instagram.com/dancityapp"
+      "twitter": "https://twitter.com/billsjetapp",
+      "instagram": "https://instagram.com/billsjetapp"
     }
   }
 }

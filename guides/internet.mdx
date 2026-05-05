@@ -28,14 +28,14 @@ GET /api/external/v1/plans/internet
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/plans/internet" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/plans/internet" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/plans/internet",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/plans/internet",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 // data = [{ _id: "...", name: "Spectranet 10GB", amount: 3500 }, ...]
@@ -45,8 +45,8 @@ const { data } = await res.json();
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/plans/internet",
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    "https://api.billsjet.com/api/external/v1/plans/internet",
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 print(res.json()["data"])
 ```
@@ -67,7 +67,7 @@ POST /api/external/v1/internet/buy
 | `plan` | string | ✓ | Plan `_id` from `GET /plans/internet` |
 | `accountid` | string | ✓ | Customer's account/device ID |
 | `phone` | string | ✓ | Contact phone number |
-| `pin` | string | ✓ | 5-digit Dancity transaction PIN |
+| `pin` | string | ✓ | 5-digit Billsjet transaction PIN |
 | `customerRef` | string | | Your internal reference ID |
 | `saveAsBeneficiary` | boolean | | Save account as beneficiary |
 | `beneficiaryName` | string | | Label for saved beneficiary |
@@ -79,8 +79,8 @@ POST /api/external/v1/internet/buy
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/internet/buy" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/internet/buy" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -H "channel: API" \
   -d '{
@@ -92,10 +92,10 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/internet/buy" \
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/internet/buy", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/internet/buy", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
     channel: "API",
   },
@@ -113,9 +113,9 @@ const data = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/internet/buy",
+    "https://api.billsjet.com/api/external/v1/internet/buy",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
         "channel": "API",
     },

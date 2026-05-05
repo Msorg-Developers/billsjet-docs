@@ -1,11 +1,11 @@
 ---
 title: "Wallet"
-description: "Check your Dancity wallet balances via the merchant API"
+description: "Check your Billsjet wallet balances via the merchant API"
 ---
 
 ## Overview
 
-Every Dancity merchant account has one or more wallets (e.g., **main**, **bonus**). Your API key is tied to a specific account, so calling the wallet endpoint always returns balances for that account.
+Every Billsjet merchant account has one or more wallets (e.g., **main**, **bonus**). Your API key is tied to a specific account, so calling the wallet endpoint always returns balances for that account.
 
 Use wallet balances to:
 - Display a live balance before processing a purchase
@@ -32,14 +32,14 @@ Returns all wallets linked to the API key's account, including their types and c
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/wallet" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/wallet" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/wallet", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/wallet", {
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
   },
 });
 const { data } = await res.json();
@@ -50,8 +50,8 @@ console.log(data); // array of wallet objects
 import requests, os
 
 res = requests.get(
-    "https://api.dancity.app/api/external/v1/wallet",
-    headers={"Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}"},
+    "https://api.billsjet.com/api/external/v1/wallet",
+    headers={"Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}"},
 )
 print(res.json()["data"])
 ```

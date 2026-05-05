@@ -1,6 +1,6 @@
 ---
 title: "Betting wallet funding"
-description: "Top up a customer's betting account from your Dancity wallet"
+description: "Top up a customer's betting account from your Billsjet wallet"
 ---
 
 ## Overview
@@ -30,15 +30,15 @@ POST /api/external/v1/betting/funding
 | `product` | string | ✓ | Betting platform name (e.g., `"SportyBet"`) |
 | `customerIdentifier` | string | ✓ | Customer's betting account/user ID |
 | `amount` | number | ✓ | Amount in NGN (minimum ₦100) |
-| `pin` | string | ✓ | Your Dancity transaction PIN |
+| `pin` | string | ✓ | Your Billsjet transaction PIN |
 | `customerRef` | string | | Your internal reference ID |
 | `saveAsBeneficiary` | boolean | | Save account as beneficiary |
 | `beneficiaryName` | string | | Label for saved beneficiary |
 
 <CodeGroup>
 ```bash cURL
-curl -sS -X POST "https://api.dancity.app/api/external/v1/betting/funding" \
-  -H "Authorization: Bearer $DANCITY_API_KEY" \
+curl -sS -X POST "https://api.billsjet.com/api/external/v1/betting/funding" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "product": "SportyBet",
@@ -49,10 +49,10 @@ curl -sS -X POST "https://api.dancity.app/api/external/v1/betting/funding" \
 ```
 
 ```javascript Node.js
-const res = await fetch("https://api.dancity.app/api/external/v1/betting/funding", {
+const res = await fetch("https://api.billsjet.com/api/external/v1/betting/funding", {
   method: "POST",
   headers: {
-    Authorization: `Bearer ${process.env.DANCITY_API_KEY}`,
+    Authorization: `Bearer ${process.env.BILLSJET_API_KEY}`,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({
@@ -69,9 +69,9 @@ const data = await res.json();
 import requests, os
 
 res = requests.post(
-    "https://api.dancity.app/api/external/v1/betting/funding",
+    "https://api.billsjet.com/api/external/v1/betting/funding",
     headers={
-        "Authorization": f"Bearer {os.environ['DANCITY_API_KEY']}",
+        "Authorization": f"Bearer {os.environ['BILLSJET_API_KEY']}",
         "Content-Type": "application/json",
     },
     json={
@@ -118,14 +118,14 @@ Use the products catalog to get the list of supported betting platforms:
 
 <CodeGroup>
 ```bash cURL
-curl -sS "https://api.dancity.app/api/external/v1/products?service=Betting" \
-  -H "Authorization: Bearer $DANCITY_API_KEY"
+curl -sS "https://api.billsjet.com/api/external/v1/products?service=Betting" \
+  -H "Authorization: Bearer $BILLSJET_API_KEY"
 ```
 
 ```javascript Node.js
 const res = await fetch(
-  "https://api.dancity.app/api/external/v1/products?service=Betting",
-  { headers: { Authorization: `Bearer ${process.env.DANCITY_API_KEY}` } }
+  "https://api.billsjet.com/api/external/v1/products?service=Betting",
+  { headers: { Authorization: `Bearer ${process.env.BILLSJET_API_KEY}` } }
 );
 const { data } = await res.json();
 ```
